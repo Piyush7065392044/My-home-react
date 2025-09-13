@@ -1,0 +1,172 @@
+/* --------------------------------------------------
+   Rolex-grade navbar – no new HTML, just swap CSS
+-------------------------------------------------- */
+:root {
+  --rolex-gold: #c4a05f;           /* warm champagne */
+  --rolex-black: #0d0d0d;          /* richer than #000 */
+  --rolex-grey: #1a1a1a;           /* soft black for hover */
+  --glass: rgba(255, 255, 255, 0.08);
+  --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-container {
+  max-width: 1280px;               /* breathing room */
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand – subtle but confident */
+.brand {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--rolex-gold);
+  text-decoration: none;
+  position: relative;
+}
+.brand::after {                    /* micro underline */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--rolex-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.brand:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Links – surgical spacing & haptic feedback */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  position: relative;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #e5e5e5;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  letter-spacing: 0.02em;
+  transition: var(--transition);
+}
+
+.nav-links a::before {             /* animated underline */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--rolex-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+.nav-links a:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-links a.active {
+  color: var(--rolex-gold);
+}
+.nav-links a.active::before {
+  transform: scaleX(1);
+}
+
+/* Hamburger – turned into three refined bars */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  gap: 4px;
+}
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: #f2f2f2;
+  border-radius: 1px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile – keep it dark & minimal */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0.75rem 1.5rem;
+  }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 1.5rem;
+    background: var(--rolex-black);
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+    min-width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: var(--transition);
+  }
+  .nav-links.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: #ccc;
+  }
+  .nav-links a:hover {
+    background: var(--rolex-grey);
+    color: #fff;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
